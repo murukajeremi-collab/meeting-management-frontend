@@ -113,14 +113,14 @@ export  function MeetingTracker() {
       </div>
 
       <NewMeetingDialog
-        open={isNewMeetingOpen}
-        onOpenChange={setIsNewMeetingOpen}
-        onSubmit={(meeting) => {
-          const newMeeting = addMeeting(meeting)
-          setSelectedMeetingId(newMeeting.id)
-          setIsNewMeetingOpen(false)
-        }}
-      />
+  open={isNewMeetingOpen}
+  onOpenChange={setIsNewMeetingOpen}
+  onSubmit={async (meeting) => {
+    const newMeeting = await addMeeting(meeting)  // await is required!
+    setSelectedMeetingId(newMeeting.id)
+    setIsNewMeetingOpen(false)
+  }}
+/>
     </div>
   )
 }
